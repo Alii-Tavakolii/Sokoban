@@ -7,20 +7,6 @@ This project implements a Python-based solution for the Sokoban game using propo
 
 ![Alt Text](Sokoban_ani.gif)
 
-## Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Alii-Tavakolii/Sokoban.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd Sokoban
-   ```
-3. Install the dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
 
 
 ## Usage
