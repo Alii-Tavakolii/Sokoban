@@ -1,67 +1,28 @@
-# Solving Sokoban game using propositional logic
+# Sokoban via SAT
 
-This project implements a Python-based solution for the Sokoban game using propositional logic.
+A small Python notebook that encodes a one-box Sokoban puzzle as a propositional satisfiability problem.
 
+The variables describe the player and box positions at each time step. CNF clauses encode the initial board, walls, movement and pushing constraints, and the goal. The solver tries successive step bounds and decodes a satisfying assignment into a sequence of boards.
 
-- It translates the game conditions into a number of logical propositions, then tries to find a model for this propositions and then decode the model into a solution for the game.
+![Sokoban board animation](Sokoban_ani.gif)
 
-![Alt Text](Sokoban_ani.gif)
+## Run
 
+Open [Main.ipynb](Main.ipynb) in Jupyter or Colab and run the cells. The notebook installs `python-sat` and contains an example. Change the board, goal, and step limit in its final cell:
 
-
-## Usage
-Open the notebook and run all cells to execute the project.
-
-
-Some examples to test:
-
-----------------------------------------------------
+```python
 goal_position = (3, 3)
-    StartBoard = [
-        [0, 0, 0, 0, 0],
-        [0, 'p', 0, 0, 0],
-        [1, 1, 1, 1, 1],
-        [0, 0, 0, 'b', 0],
-        [0, 0, 0, 0, 0]
-    ]
+StartBoard = [
+    [0, 0, 0, 0, 0],
+    [0, 'p', 0, 0, 0],
+    [1, 1, 1, 0, 0],
+    [0, 0, 0, 'b', 0],
+    [0, 0, 0, 0, 0],
+]
+max_steps = 11
+solve_sokoban(StartBoard, goal_position, max_steps)
+```
 
-    max_steps = 11
-----------------------------------------------------
-    goal_position = (3, 3)
-    StartBoard = [
-        [0, 0, 0, 0, 0],
-        [0, 'p', 0, 'b', 0],
-        [1, 1, 1, 1, 1],
-        [0, 0, 0, 0, 0],
-        [0, 0, 0, 0, 0]
-    ]
+Board symbols: `0` is empty, `1` is a wall, `p` is the player, and `b` is the box. Coordinates are zero-based (row, column).
 
-    max_steps = 11
-----------------------------------------------------
-    goal_position = (1, 0)
-    StartBoard = [
-        [0, 0, 0, 0, 0],
-        [0, 'p', 0, 'b', 0],
-        [1, 1, 1, 1, 1],
-        [0, 0, 0, 0, 0],
-        [0, 0, 0, 0, 0]
-    ]
-
-    max_steps = 11
-----------------------------------------------------
-    goal_position = (2, 1)
-        StartBoard = [
-            [0, 0, 0, 0, 0],
-            ['b', 0, 'p', 0, 0],
-            [0, 0, 0, 0, 0],
-            [0, 0, 1, 0, 0],
-            [0, 0, 1, 0, 0]
-        ]
-
-        max_steps = 15
-----------------------------------------------------
-    goal_position = (0, 2)
-    StartBoard = [
-        ['p', 'b', 0, 0]
-    ]
-    max_steps = 1
+This is an experimental, bounded solver for single-box examples, not a general-purpose Sokoban engine.
